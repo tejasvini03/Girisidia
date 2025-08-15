@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gliricidia Tree / ग्लिरिसिडिया - Complete Guide</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Poppins:wght@300;600&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <style>
+  :root {
+      --accent-color: #cddc39; /* yellow-green */
+      --background-color: #f7fff0; /* light yellow-green */
+      --text-color: #333;
+      --heading-color: #689f38; /* dark yellow-green */
+    }
+
+    body {
+      background-color: var(--background-color);
+      color: var(--text-color);
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.7;
+      margin: 0;
+      padding: 0;
+    }
+
+    .slider {
+      width: 90%;
+      max-width: 700px;
+      height: 400px;
+      position: relative;
+      margin: 20px auto;
+      overflow: hidden;
+      border-radius: 10px;
+      background: #aed581; /* yellow-green */
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .slides {
+      width: 400%;
+      height: 100%;
+      display: flex;
+      transition: transform 0.6s ease;
+    }
+
+    .slide {
+      width: 25%;
+      flex-shrink: 0;
+    }
+
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    input[type="radio"] {
+      display: none;
+    }
+
+    .navigation-manual {
+      position: absolute;
+      width: 100%;
+      bottom: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      z-index: 10;
+    }
+
+    .manual-btn {
+      width: 12px;
+      height: 12px;
+      border: 2px solid #fff;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .manual-btn:hover {
+      background: #fff;
+    }
+
+    #radio1:checked ~ .slides { transform: translateX(0); }
+    #radio2:checked ~ .slides { transform: translateX(-25%); }
+    #radio3:checked ~ .slides { transform: translateX(-50%); }
+    #radio4:checked ~ .slides { transform: translateX(-75%); }
+
+    #radio1:checked ~ .navigation-manual .manual-btn:nth-child(1),
+    #radio2:checked ~ .navigation-manual .manual-btn:nth-child(2),
+    #radio3:checked ~ .navigation-manual .manual-btn:nth-child(3),
+    #radio4:checked ~ .navigation-manual .manual-btn:nth-child(4) {
+      background: #fff;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Merriweather', serif;
+      color: var(--heading-color);
+      font-weight: 700;
+      margin-bottom: 1rem;
+      letter-spacing: 0.05em;
+    }
+
+    header {
+      background: linear-gradient(to right, #dce775, #f0f8e0, #9ccc65);
+      color: white;
+      padding: 2rem 1rem;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    header h1 {
+      font-size: 2.8rem;
+      margin-bottom: 0.3rem;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+    }
+
+    header p {
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+    }
+
+    main {
+      max-width: 960px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    section {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 6px 12px rgba(205, 220, 57, 0.3);
+      padding: 1.8rem 2rem;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      transform: translateX(-50px);
+      transition: transform 0.5s ease, opacity 0.6s ease;
+    }
+
+    section.slide-in-left {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    h2 {
+      border-bottom: 3px solid var(--accent-color);
+      padding-bottom: 0.3rem;
+      margin-bottom: 1.2rem;
+    }
+
+    ul {
+      list-style-type: disc;
+      margin-left: 1.5rem;
+    }
+
+    p {
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.2rem;
+      margin-top: 1.5rem;
+    }
+
+    .gallery img {
+      width: 300px;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(205, 220, 57, 0.3);
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(205, 220, 57, 0.5);
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 2rem;
+      }
+      .slider {
+        height: 250px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Gliricidia Tree | ग्लिरिसिडिया</h1>
+
+    <div class="slider">
+      <input type="radio" name="radio-btn" id="radio1" checked>
+      <input type="radio" name="radio-btn" id="radio2">
+      <input type="radio" name="radio-btn" id="radio3">
+      <input type="radio" name="radio-btn" id="radio4">
+
+      <div class="slides">
+        <div class="slide"><img src="https://thumbs.dreamstime.com/z/gliricidia-sepium-tree-leaves-sri-lanka-gliricidia-woody-green-leaf-manure-tree-m-height-foliage-can-be-used-as-258386343.jpg" alt="Gliricidia Tree" /></div>
+        <div class="slide"><img src="https://www.feedipedia.org/sites/default/files/images/gliricidia_sepium_starr-071024-0427.jpg" /></div>
+        <div class="slide"><img src="https://greencoverinitiative.com/wp-content/uploads/2021/04/gliricidia-sepium7-1.jpg" alt="Gliricidia in Bloom" /></div>
+        <div class="slide"><img src="https://toptropicals.com/pics/garden/m2/2007/olymp/7/P7297125gliricidia_maculata_TA.jpg" alt="Gliricidia Leaves" /></div>
+      </div>
+
+      <div class="navigation-manual">
+        <label for="radio1" class="manual-btn"></label>
+        <label for="radio2" class="manual-btn"></label>
+        <label for="radio3" class="manual-btn"></label>
+        <label for="radio4" class="manual-btn"></label>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>About Gliricidia / ग्लिरिसिडिया बद्दल</h2>
+      <dl>
+        <dt>Scientific Name:</dt><dd><em>Gliricidia sepium</em></dd>
+        <dt>Family:</dt><dd>Fabaceae</dd>
+        <dt>Height:</dt><dd>10–15 meters</dd>
+        <dt>Native Region:</dt><dd>Central America, widely cultivated in tropical regions</dd>
+      </dl>
+    </section>
+
+    <section>
+      <h2>Introduction / परिचय</h2>
+      <p>Gliricidia is a fast-growing, nitrogen-fixing tree often used for shade, fencing, and soil improvement. It is also valued for its beautiful pinkish flowers.</p><hr>
+      <p>ग्लिरिसिडिया हे झपाट्याने वाढणारे, नायट्रोजन स्थिरीकरण करणारे झाड आहे, जे सावली, कुंपण व माती सुधारण्यासाठी वापरले जाते. त्याची गुलाबीसर फुलेही आकर्षक असतात.</p>
+    </section>
+
+    <section>
+      <h2>Botanical Characteristics / वनस्पतीशास्त्रीय वैशिष्ट्ये</h2>
+      <ul>
+        <li>Family: Fabaceae (Legume family)</li>
+        <li>Type: Perennial deciduous tree</li>
+        <li>Leaves: Pinnate compound leaves</li>
+        <li>Flowers: Pink to light purple, pea-like</li>
+        <li>Lifespan: 20–25 years</li>
+      </ul><hr>
+      <ul>
+        <li>कुटुंब: फॅबेसी (डाळिंबी कुल)</li>
+        <li>प्रकार: बहुवर्षीय पानगळीचे झाड</li>
+        <li>पाने: पिसासारखी संयुक्त पाने</li>
+        <li>फुले: गुलाबी ते फिकट जांभळ्या रंगाची, शेंगेसारखी</li>
+        <li>आयुष्य: २०–२५ वर्षे</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Growth & Lifespan / वाढ व आयुष्यकाल</h2>
+      <p>This tree grows rapidly and can be used as a living fence within a year of planting. It lives for about two decades.</p><hr>
+      <p>हे झाड जलद वाढते व लावल्यापासून एका वर्षात जिवंत कुंपण म्हणून वापरले जाऊ शकते. याचे आयुष्य सुमारे दोन दशके असते.</p>
+    </section>
+
+    <section>
+      <h2>Leaves / पाने</h2>
+      <ul>
+        <li>Compound pinnate leaves with multiple leaflets</li>
+        <li>Bright green and soft texture</li>
+        <li>Used as fodder for livestock</li>
+      </ul>
+      <hr>
+      <ul>
+        <li>अनेक पानकळ्यांसह संयुक्त पाने</li>
+        <li>तपकिरी हिरव्या व मऊ पोताच्या</li>
+        <li>जनावरांच्या चार्‍यासाठी वापर</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Flowers / फुले</h2>
+      <p>Gliricidia produces clusters of pinkish to lavender flowers, especially during the dry season.</p>
+      <hr>
+      <p>ग्लिरिसिडियावर गुलाबीसर ते जांभळट रंगाच्या फुलांचे घोस येतात, विशेषतः उन्हाळ्यात.</p>
+    </section>
+
+    <section>
+      <h2>Uses and Importance / उपयोग आणि महत्त्व</h2>
+      <p>It is used as green manure, fodder, firewood, and for erosion control. Farmers plant it as a living fence.</p><hr>
+      <p>हे झाड हिरव्या खतासाठी, जनावरांच्या चार्‍यासाठी, इंधन लाकडासाठी व मृदा धूप नियंत्रणासाठी वापरले जाते. शेतकरी याचा जिवंत कुंपण म्हणून वापर करतात.</p>
+    </section>
+
+    <section>
+      <h2>Photo Gallery / छायाचित्रे</h2>
+      <div class="gallery">
+        <img src="https://i1.wp.com/greencoverinitiative.com/wp-content/uploads/2021/04/gliricidia-sepium4.jpg?ssl=1&resize=600%2C600&is-pending-load=1" alt="Gliricidia Tree" loading="lazy" />
+        <img src="https://www.treeworldwholesale.com/wp-content/uploads/2020/01/gliricidiasepiumflower-600x660.jpg" alt="Gliricidia Flowers" loading="lazy" />
+        <img src="https://th.bing.com/th/id/R.8d03fc131760eace5fff6deb1753f25c?rik=X9tMgyKDFsBEBw&riu=http%3a%2f%2fwww.phytoimages.siu.edu%2fCUBIC_IMAGES%2fphytoimages%2fparaman1%2f2_13_13%2fUpload13Feb13SH%2fDPF84.jpg&ehk=8rsbg7k%2fx%2bhjekYzCwNsdvuz%2fcCzSrcD%2fx%2bNsoZVr08%3d&risl=&pid=ImgRaw&r=0" alt="Gliricidia in Bloom" loading="lazy" />
+      </div>
+    </section>
+  </main>
+
+  <!-- Bootstrap Script -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Scroll and Slider JS -->
+  <script>
+    const sections = document.querySelectorAll('section');
+    function checkSlide() {
+      const triggerBottom = window.innerHeight * 0.85;
+      sections.forEach(section => {
+        const sectionTop = section.getBoundingClientRect().top;
+        if (sectionTop < triggerBottom) {
+          section.classList.add('slide-in-left');
+        }
+      });
+    }
+    window.addEventListener('scroll', checkSlide);
+    window.addEventListener('load', checkSlide);
+
+    let currentSlide = 1;
+    const totalSlides = 4;
+    setInterval(() => {
+      currentSlide = (currentSlide % totalSlides) + 1;
+      document.getElementById(`radio${currentSlide}`).checked = true;
+    }, 3000);
+  </script>
+</body>
+</html>
